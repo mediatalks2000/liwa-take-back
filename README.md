@@ -2,6 +2,8 @@
 
 A small Arabic/English web prototype for camping groups in Liwa, Al Dhafra, built for Tatweer Hackathon Edition 2 (Track 1: Environment).
 
+**Live demo:** https://mediatalks2000.github.io/liwa-take-back/ · **Video:** https://mediatalks2000.github.io/liwa-take-back/evidence/demo.mp4
+
 ## Problem and user
 
 Working hypothesis: when a group packs up a desert campsite, it is often unclear who checks for waste before everyone drives away. The user is the person organising a family or friends' camping trip. This hypothesis has **not** yet been validated in the field.
@@ -40,6 +42,6 @@ Checked with Node 20. What has and has not been checked is listed in [TEST-EVIDE
 - A ticked box is the user's own statement. It does not prove waste was removed and measures no environmental impact.
 - No partnership with Tadweer or any collection service. No disposal locations are provided.
 - Data stays in one browser; it does not sync.
-- Prototype only; not deployed.
+- Prototype only; the live demo is a static page on GitHub Pages.
 
 AI coding tools were used to help write the code and documents, as the event rules allow.

@@ -29,6 +29,10 @@ ok 7 - steps stay sensible for one person and for more areas than containers
 | Arabic right-to-left layout and Arabic steps | Pass |
 | 375 px wide emulated phone, no sideways scrolling | Pass |
 
+## Live site check, 14 December 2026
+
+On https://mediatalks2000.github.io/liwa-take-back/ from a browser tab not signed in to GitHub: save, readable export content, four departure steps and Arabic right-to-left worked, and the demo video reported 56 seconds. Synthetic inputs.
+
 ## Not yet done
 
 - **Testing with real people: none so far.**
