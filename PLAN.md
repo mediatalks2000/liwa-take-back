@@ -56,3 +56,7 @@ The exact Check-in 2 fields, file limits and repository URLs were not available 
 ## Delivery risks
 
 Participant access is the main unresolved dependency. If suitable people cannot be reached, report that honestly and narrow the scope; an agent simulation does not satisfy real-person testing. A two-person sample is formative usability evidence, not representative proof of demand or impact. This is a solo entry in two tracks, so keep both scopes small. Do not add payments, accounts, live messaging, AI inference or a backend before validating the core task. AI was used to help write code, plans and documentation and is allowed by the published event guidance.
+
+## Update, 14 December 2026
+
+Prototype 0.2 adds a readable export, labelled JSON, departure time and waste destination inputs, and departure steps from fixed rules. Testing with real people is still pending.
