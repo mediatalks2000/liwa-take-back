@@ -2,7 +2,7 @@
 
 A small Arabic/English web prototype for camping groups in Liwa, Al Dhafra, built for Tatweer Hackathon Edition 2 (Track 1: Environment).
 
-**Live demo:** https://mediatalks2000.github.io/liwa-take-back/ · **Video:** https://mediatalks2000.github.io/liwa-take-back/evidence/demo.mp4
+**Live demo:** https://mediatalks2000.github.io/liwa-take-back/ · **Video:** https://mediatalks2000.github.io/liwa-take-back/evidence/demo.mp4 · **Evidence summary:** [EVIDENCE.md](EVIDENCE.md)
 
 ## Problem and user
 
@@ -27,7 +27,7 @@ Run it from this folder and open http://127.0.0.1:8766/
 
 ## Demo scenario
 
-"Five people are leaving a campsite in Liwa in ten minutes." Set 5 people, 3 containers, a responsible role, 10 minutes and a destination; save; tick the checklist; download the readable plan and hand it to someone else. A short recording of the running app is in [evidence/demo.mp4](evidence/demo.mp4). It is an automated walkthrough of version 0.2, not a user test.
+"Five people are leaving a campsite in Liwa in ten minutes." Set 5 people, 3 containers, a responsible role, 10 minutes and a destination; save; tick the checklist; download the readable plan and hand it to someone else. A short recording of the running app is in [evidence/demo.mp4](evidence/demo.mp4). It is an automated walkthrough, not a user test.
 
 ## Tests
 

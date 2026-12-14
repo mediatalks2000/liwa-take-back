@@ -50,6 +50,10 @@ Two readable plans created after version 0.3 went live (Arabic, 13:39 and 13:41 
 
 On https://mediatalks2000.github.io/liwa-take-back/ from a browser tab not signed in to GitHub: save, readable export content, four departure steps and Arabic right-to-left worked, and the demo video reported 56 seconds. Synthetic inputs.
 
+## Version 0.4, 14 December 2026
+
+Group size and containers now start empty, because all four returned plans had kept the prefilled four. Automated tests: 8 pass. Checked in a browser with synthetic data: no steps or export until both are entered. Not yet tried by a person.
+
 ## Not yet done
 
 - Timed, observed tests with people (time taken and help needed).

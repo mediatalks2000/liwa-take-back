@@ -11,7 +11,7 @@ function checked(){return tasks.filter(id=>$(id).checked);}
 function savedPlan(){try{const p=JSON.parse(localStorage.getItem(key)||'null')?.plan;return p&&!validatePlan(p)?p:null;}catch{return null;}}
 // An unfinished edit must not overwrite the last valid plan.
 function store(){try{localStorage.setItem(key,JSON.stringify({plan:validatePlan(plan())?savedPlan():plan(),checked:checked()}));return true;}catch{return false;}}
-function showSteps(){$('steps').replaceChildren(...departureSteps(plan(),language).map(s=>{const li=document.createElement('li');li.textContent=msg(`Minute ${s.fromMinute}–${s.toMinute}: ${s.action}`,`الدقيقة ${s.fromMinute}–${s.toMinute}: ${s.action}`);return li;}));}
+function showSteps(){$('steps').replaceChildren(...departureSteps(plan(),language).map(s=>{const li=document.createElement('li');li.textContent=msg(`Minute ${s.fromMinute}–${s.toMinute}: ${s.action}`,`الدقيقة ${s.fromMinute}–${s.toMinute}: ${s.action}`);return li;}));$('stepsHint').textContent=$('steps').children.length?'':msg('Enter your group size and containers to see the steps.','اكتب عدد الأفراد والحاويات لتظهر الخطوات.');}
 function update(){showSteps();const p=progress(checked());$('progress').value=p.count;$('progressText').textContent=msg(`${p.count} of ${p.total} checked — self-reported.`,`${p.count} من ${p.total} مكتمل — إقرار ذاتي.`);}
 $('destination').replaceChildren(...Object.keys(destinations).map(id=>new Option(destinations[id].en,id)));
 $('lead').replaceChildren(...Object.keys(roles).map(id=>new Option(roles[id].en,id)));

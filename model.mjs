@@ -70,7 +70,7 @@ const disclaimer = 'Self-reported checklist only; not independently verified env
 
 export function evidence(plan, checked, now = new Date().toISOString()) {
   return {
-    prototype: 'Liwa Take Back', version: '0.3', recordedAt: now,
+    prototype: 'Liwa Take Back', version: '0.4', recordedAt: now,
     summary: {
       group: `${plan.people} people, ${plan.bags} waste containers`,
       responsibleRole: roleLabel(plan.lead),
