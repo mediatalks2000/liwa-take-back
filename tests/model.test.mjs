@@ -48,6 +48,12 @@ test('readable record works in English and Arabic', () => {
   const en = readableRecord(plan, ['pack'], 'en');
   assert.match(en, /Responsible for the final check: Driver/);
   assert.match(en, /\[x\] We brought/);
-  assert.match(en, /\[ \] We took our waste/);
+  assert.match(en, /\[ \] Our waste is loaded/);
   assert.match(readableRecord(plan, [], 'ar'), /المسؤول عن المراجعة: Driver/);
+});
+
+test('steps stay sensible for one person and for more areas than containers', () => {
+  assert.doesNotMatch(departureSteps({ ...plan, people: 1 })[0].action, /areas|hand out/);
+  assert.doesNotMatch(departureSteps({ ...plan, people: 2 })[0].action, /areas/);
+  assert.match(departureSteps(plan)[0].action, /areas \(3\)/);
 });

@@ -5,7 +5,7 @@ export const taskLabels = {
   sort: { en: 'We collected our own waste, separating sharp items safely.', ar: 'جمعنا مخلفاتنا وفصلنا الأشياء الحادة بأمان.' },
   secure: { en: 'Our containers are closed and secured for transport.', ar: 'أغلقنا الحاويات وثبّتناها للنقل.' },
   sweep: { en: 'We checked our seating area and the ground around it.', ar: 'راجعنا مكان الجلوس والأرض المحيطة به.' },
-  take: { en: 'We took our waste with us when leaving.', ar: 'أخذنا مخلفاتنا معنا عند المغادرة.' },
+  take: { en: 'Our waste is loaded with us, or placed in a permitted facility.', ar: 'حمّلنا مخلفاتنا معنا، أو وضعناها في مرفق مسموح باستخدامه.' },
 };
 
 export const destinations = {
@@ -37,15 +37,17 @@ export function departureSteps(plan, language = 'en') {
   const zones = Math.max(1, Math.min(people - 1, bags));
   const cuts = [Math.max(1, Math.round(minutes * 0.1)), Math.round(minutes * 0.6), Math.round(minutes * 0.8), minutes];
   const ar = language === 'ar';
+  const where = destinations[plan.destination ?? 'undecided'][ar ? 'ar' : 'en'];
+  const solo = people === 1;
   const text = [
-    ar ? `${lead}: وزّع الحاويات (${bags}) وقسّم المكان إلى أجزاء (${zones}).`
-       : `${lead}: hand out the containers (${bags}) and split the site into areas (${zones}).`,
-    people === 1
-      ? (ar ? 'اجمع المخلفات، وضع الأشياء الحادة منفصلة.' : 'Collect the waste; keep sharp items separate.')
-      : (ar ? 'يجمع الجميع المخلفات كلٌ في جزئه، مع فصل الأشياء الحادة.' : 'Everyone collects in their area; keep sharp items separate.'),
-    ar ? 'أغلقوا الحاويات وثبّتوها للنقل.' : 'Close the containers and secure them for transport.',
-    ar ? `${lead}: راجع الأرض مرة أخيرة وتأكد أن المخلفات حُمّلت. الوجهة: ${destinations[plan.destination ?? 'undecided'].ar}.`
-       : `${lead}: walk the site once more and confirm the waste is loaded. Destination: ${destinations[plan.destination ?? 'undecided'].en}.`,
+    solo ? (ar ? `${lead}: جهّز الحاويات (${bags}).` : `${lead}: get the containers ready (${bags}).`)
+      : zones === 1 ? (ar ? `${lead}: وزّع الحاويات (${bags}) على المجموعة.` : `${lead}: hand out the containers (${bags}).`)
+      : (ar ? `${lead}: وزّع الحاويات (${bags}) وقسّم المكان إلى أجزاء (${zones}).` : `${lead}: hand out the containers (${bags}) and split the site into areas (${zones}).`),
+    solo ? (ar ? 'اجمع المخلفات، وضع الأشياء الحادة منفصلة.' : 'Collect the waste; keep sharp items separate.')
+      : (ar ? 'يشارك الجميع في جمع المخلفات، مع فصل الأشياء الحادة.' : 'Everyone helps collect; keep sharp items separate.'),
+    ar ? 'أغلق الحاويات وثبّتها.' : 'Close and secure the containers.',
+    ar ? `${lead}: راجع الأرض مرة أخيرة وتأكد أن المخلفات محمّلة أو موضوعة في المكان المختار. الوجهة: ${where}.`
+       : `${lead}: walk the site once more and confirm the waste is loaded or placed where chosen. Destination: ${where}.`,
   ];
   let start = 0;
   return text.map((action, i) => { const step = { fromMinute: start, toMinute: cuts[i], action }; start = cuts[i]; return step; });

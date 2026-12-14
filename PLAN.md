@@ -51,11 +51,11 @@ All dates are December 2026; deadlines are 23:59 Asia/Dubai (UTC+4).
 | 16–18 | Fix issues, prepare demonstration and evidence | Repeatable demo; honest limitations; no fabricated impact |
 | 19 | Final submission | Working MVP and required proof, after verifying the final form |
 
-The exact Check-in 2 fields, file limits and repository URLs were not available in the dashboard inspected on 4 December. These documents are a preparation package, not proof of submission. Use the organiser-provided repository separately for each track. Source was newly written on 4 December 2026; no pre-built Moeen/NABDA code was reused. Do not backdate commits. Public deployment, real contacts and QR links are pending until the appropriate destination is known.
+Use the organiser-provided repository for this track. Code was written from 4 December 2026, during the hackathon, and first committed to Git on 14 December 2026, so commit dates do not show the 4 December work. Schedule rows describe intended work, not completed evidence.
 
 ## Delivery risks
 
-Participant access is the main unresolved dependency. If suitable people cannot be reached, report that honestly and narrow the scope; an agent simulation does not satisfy real-person testing. A two-person sample is formative usability evidence, not representative proof of demand or impact. This is a solo entry in two tracks, so keep both scopes small. Do not add payments, accounts, live messaging, AI inference or a backend before validating the core task. AI was used to help write code, plans and documentation and is allowed by the published event guidance.
+Access to target users is the main open dependency. An automated or AI check does not count as real-person testing. A two-person sample is early usability evidence, not proof of demand or impact. AI tools were used to help write code, plans and documentation, as the event guidance allows.
 
 ## Update, 14 December 2026
 

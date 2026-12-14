@@ -2,7 +2,7 @@
 
 ## Automated tests, 14 December 2026
 
-Command: `node --test tests/` (Node v20.20.2). Synthetic inputs.
+Command: `node --test` (Node v20.20.2). Synthetic inputs.
 
 ```
 ok 1 - rejects values outside the limits
@@ -11,8 +11,9 @@ ok 3 - counts each checklist item once
 ok 4 - departure steps cover the whole time without gaps
 ok 5 - JSON record is understandable without the app
 ok 6 - readable record works in English and Arabic
-# tests 6
-# pass 6
+ok 7 - steps stay sensible for one person and for more areas than containers
+# tests 7
+# pass 7
 # fail 0
 ```
 
@@ -21,7 +22,8 @@ ok 6 - readable record works in English and Arabic
 | Check | Result |
 |---|---|
 | Save plan and checklist, reload, values restored | Pass |
-| Reset returns defaults | Pass |
+| Reset returns defaults, including Arabic role text | Pass |
+| Unfinished edit (empty role) does not overwrite the saved plan or ticks | Pass |
 | Readable text and JSON exports generated with matching values | Pass (file content read in the browser; save dialog not exercised) |
 | Invalid minutes (3) blocks export with a message | Pass |
 | Arabic right-to-left layout and Arabic steps | Pass |

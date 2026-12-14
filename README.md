@@ -30,10 +30,10 @@ Run it from this folder and open http://127.0.0.1:8766/
 ## Tests
 
 ```sh
-node --test tests/
+node --test
 ```
 
-Requires Node 18 or later. What has and has not been checked is listed in [TEST-EVIDENCE.md](TEST-EVIDENCE.md).
+Checked with Node 20. What has and has not been checked is listed in [TEST-EVIDENCE.md](TEST-EVIDENCE.md).
 
 ## Limits
 
