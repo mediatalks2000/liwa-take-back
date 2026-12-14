@@ -57,3 +57,11 @@ test('steps stay sensible for one person and for more areas than containers', ()
   assert.doesNotMatch(departureSteps({ ...plan, people: 2 })[0].action, /areas/);
   assert.match(departureSteps(plan)[0].action, /areas \(3\)/);
 });
+
+test('the responsible role is written out in the chosen language', () => {
+  const chosen = { ...plan, lead: 'driver' };
+  assert.match(readableRecord(chosen, [], 'en'), /Responsible for the final check: Driver/);
+  assert.match(readableRecord(chosen, [], 'ar'), /المسؤول عن المراجعة: السائق/);
+  assert.match(departureSteps(chosen, 'ar')[0].action, /^السائق:/);
+  assert.equal(evidence(chosen, []).summary.responsibleRole, 'Driver');
+});

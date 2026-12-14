@@ -12,8 +12,9 @@ ok 4 - departure steps cover the whole time without gaps
 ok 5 - JSON record is understandable without the app
 ok 6 - readable record works in English and Arabic
 ok 7 - steps stay sensible for one person and for more areas than containers
-# tests 7
-# pass 7
+ok 8 - the responsible role is written out in the chosen language
+# tests 8
+# pass 8
 # fail 0
 ```
 
@@ -29,12 +30,24 @@ ok 7 - steps stay sensible for one person and for more areas than containers
 | Arabic right-to-left layout and Arabic steps | Pass |
 | 375 px wide emulated phone, no sideways scrolling | Pass |
 
+## Two people tried version 0.2, 14 December 2026
+
+The participant reported that two people tried the prototype and provided the two readable plans they exported (Arabic, 12:38 and 12:43 UTC). Both plans had all five checklist items ticked, which is a self-report. Observed in the files:
+
+- The responsible-role field was free text. One plan showed only a number ("2") as the person responsible. The other showed a personal name although the form asked for a role. The name is not reproduced here.
+
+Change made in version 0.3: the field is now a list of four roles, written out in the language of the export. Checked with the automated tests and in a browser with synthetic data. **No person has retried it yet.**
+
+Version 0.3 also has a new desert-camp look (logo, colours and an AI-generated camp image), made after these trials. Checked in a browser at desktop width and a 375 px emulated phone, in English and Arabic: no sideways scrolling, no console errors.
+
+Not recorded for these two trials: whether each was a simulation or a field use, whether help was given, and the time taken.
+
 ## Live site check, 14 December 2026
 
 On https://mediatalks2000.github.io/liwa-take-back/ from a browser tab not signed in to GitHub: save, readable export content, four departure steps and Arabic right-to-left worked, and the demo video reported 56 seconds. Synthetic inputs.
 
 ## Not yet done
 
-- **Testing with real people: none so far.**
+- A retest of version 0.3 by a person.
 - Physical phone, offline use, and screen-reader testing.
 - Field observation at a campsite.

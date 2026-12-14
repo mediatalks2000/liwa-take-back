@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Liwa Take Back">
+  <rect width="64" height="64" rx="16" fill="#2b2340"/>
+  <circle cx="45" cy="18" r="8" fill="#f2b54a"/>
+  <path d="M0 47 Q18 36 34 45 T64 42 V48 Q64 64 48 64 H16 Q0 64 0 48Z" fill="#c8622f"/>
+  <path d="M10 49 L28 22 L46 49Z" fill="#f6e3bd"/>
+  <path d="M28 31 L21 49 H35Z" fill="#6b3a26"/>
+  <path d="M28 22 L25 17 M28 22 L31 17" stroke="#f6e3bd" stroke-width="2" stroke-linecap="round"/>
+</svg>

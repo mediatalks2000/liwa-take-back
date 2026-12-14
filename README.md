@@ -10,7 +10,7 @@ Working hypothesis: when a group packs up a desert campsite, it is often unclear
 
 ## What it does
 
-1. Records group size, the waste containers brought, the role responsible for the final check, minutes until departure and where the waste will go.
+1. Records group size, the waste containers brought, the role responsible for the final check (chosen from a list), minutes until departure and where the waste will go.
 2. Suggests four departure steps using **fixed rules (no AI, no network, no subscription)** for the group to review.
 3. Offers a five-item departure checklist with progress.
 4. Saves the plan in this browser and exports a readable text plan or a JSON record.
@@ -27,7 +27,7 @@ Run it from this folder and open http://127.0.0.1:8766/
 
 ## Demo scenario
 
-"Five people are leaving a campsite in Liwa in ten minutes." Set 5 people, 3 containers, a responsible role, 10 minutes and a destination; save; tick the checklist; download the readable plan and hand it to someone else. A short recording of the running app is in [evidence/demo.mp4](evidence/demo.mp4). It is an automated walkthrough, not a user test.
+"Five people are leaving a campsite in Liwa in ten minutes." Set 5 people, 3 containers, a responsible role, 10 minutes and a destination; save; tick the checklist; download the readable plan and hand it to someone else. A short recording of the running app is in [evidence/demo.mp4](evidence/demo.mp4). It is an automated walkthrough of version 0.2, not a user test.
 
 ## Tests
 

@@ -15,6 +15,19 @@ export const destinations = {
   bin: { en: 'A permitted public bin or waste facility', ar: 'حاوية عامة أو مرفق مخلفات مسموح باستخدامه' },
 };
 
+export const roles = {
+  lead: { en: 'Trip lead', ar: 'قائد الرحلة' },
+  driver: { en: 'Driver', ar: 'السائق' },
+  host: { en: 'Camp host', ar: 'صاحب المخيم' },
+  adult: { en: 'Another adult in the group', ar: 'شخص بالغ آخر من المجموعة' },
+};
+
+// Text saved by earlier versions is not a role id and is shown as it was typed.
+export function roleLabel(lead, language = 'en') {
+  const value = String(lead ?? '').trim();
+  return Object.hasOwn(roles, value) ? roles[value][language] : value;
+}
+
 export function validatePlan(plan) {
   if (!Number.isInteger(Number(plan.people)) || Number(plan.people) < 1 || Number(plan.people) > 30) return 'people';
   if (!Number.isInteger(Number(plan.bags)) || Number(plan.bags) < 1 || Number(plan.bags) > 50) return 'bags';
@@ -33,7 +46,7 @@ export function progress(checked = []) {
 export function departureSteps(plan, language = 'en') {
   if (validatePlan(plan)) return [];
   const people = Number(plan.people), bags = Number(plan.bags), minutes = Number(plan.minutes ?? 10);
-  const lead = String(plan.lead).trim();
+  const lead = roleLabel(plan.lead, language);
   const zones = Math.max(1, Math.min(people - 1, bags));
   const cuts = [Math.max(1, Math.round(minutes * 0.1)), Math.round(minutes * 0.6), Math.round(minutes * 0.8), minutes];
   const ar = language === 'ar';
@@ -57,10 +70,10 @@ const disclaimer = 'Self-reported checklist only; not independently verified env
 
 export function evidence(plan, checked, now = new Date().toISOString()) {
   return {
-    prototype: 'Liwa Take Back', version: '0.2', recordedAt: now,
+    prototype: 'Liwa Take Back', version: '0.3', recordedAt: now,
     summary: {
       group: `${plan.people} people, ${plan.bags} waste containers`,
-      responsibleRole: String(plan.lead).trim(),
+      responsibleRole: roleLabel(plan.lead),
       wasteDestination: destinations[plan.destination ?? 'undecided'].en,
       checklist: `${progress(checked).count} of ${tasks.length} items checked`,
     },
@@ -79,7 +92,7 @@ export function readableRecord(plan, checked, language = 'en', now = new Date().
     `${ar ? 'وقت الإنشاء (UTC)' : 'Created (UTC)'}: ${now}`,
     `${ar ? 'أفراد المجموعة' : 'People'}: ${plan.people}`,
     `${ar ? 'الحاويات' : 'Waste containers'}: ${plan.bags}`,
-    `${ar ? 'المسؤول عن المراجعة' : 'Responsible for the final check'}: ${String(plan.lead).trim()}`,
+    `${ar ? 'المسؤول عن المراجعة' : 'Responsible for the final check'}: ${roleLabel(plan.lead, language)}`,
     `${ar ? 'أين تذهب المخلفات' : 'Where the waste goes'}: ${destinations[plan.destination ?? 'undecided'][language]}`,
     '',
     ar ? 'خطوات مقترحة (بقواعد ثابتة، راجعوها):' : 'Suggested steps (fixed rules, please review):',
