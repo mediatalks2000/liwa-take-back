@@ -36,11 +36,15 @@ The participant reported that two people tried the prototype and provided the tw
 
 - The responsible-role field was free text. One plan showed only a number ("2") as the person responsible. The other showed a personal name although the form asked for a role. The name is not reproduced here.
 
-Change made in version 0.3: the field is now a list of four roles, written out in the language of the export. Checked with the automated tests and in a browser with synthetic data. **No person has retried it yet.**
+Change made in version 0.3: the field is now a list of four roles, written out in the language of the export. Checked with the automated tests and in a browser with synthetic data. Two plans returned later show it in use (below).
 
 Version 0.3 also has a new desert-camp look (logo, colours and an AI-generated camp image), made after these trials. Checked in a browser at desktop width and a 375 px emulated phone, in English and Arabic: no sideways scrolling, no console errors.
 
 Not recorded for these two trials: whether each was a simulation or a field use, whether help was given, and the time taken.
+
+## Two plans returned from version 0.3, 14 December 2026
+
+Two readable plans created after version 0.3 went live (Arabic, 13:39 and 13:41 UTC) were returned to the participant. Both name a role from the list as responsible. Both have all five items ticked (self-report). All four plans so far keep the prefilled group size of four; we do not know whether this is a problem with the default or a choice, so it will be reviewed. Completion time and help given were not recorded.
 
 ## Live site check, 14 December 2026
 
@@ -48,6 +52,6 @@ On https://mediatalks2000.github.io/liwa-take-back/ from a browser tab not signe
 
 ## Not yet done
 
-- A retest of version 0.3 by a person.
+- Timed, observed tests with people (time taken and help needed).
 - Physical phone, offline use, and screen-reader testing.
 - Field observation at a campsite.
